@@ -1,0 +1,549 @@
+/* Karakoram Trails: one stylesheet shared by all five pages */
+
+/* ---------- 1. Colours used on the whole site ---------- */
+:root {
+  --indus: #0b4f5c;
+  --indus-dark: #07343d;
+  --apricot: #f4a340;
+  --sand: #f6f1e7;
+  --line: #d8cfbd;
+  --ink: #22302f;
+  --white: #ffffff;
+}
+
+/* ---------- 2. Basic setup ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--white);
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  color: var(--indus-dark);
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+}
+
+/* Space above a heading only when something comes before it */
+* + h2 {
+  margin-top: 2rem;
+}
+
+h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+img,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--indus);
+}
+
+a:hover {
+  color: var(--indus-dark);
+}
+
+/* Clear outline for people who use the Tab key */
+:focus-visible {
+  outline: 3px solid #b85c00;
+  outline-offset: 3px;
+}
+
+/* Hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background-color: var(--white);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ---------- 3. Header and menu ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 0.8rem 5%;
+  background-color: var(--indus-dark);
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--apricot);
+}
+
+.main-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-menu a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.main-menu a:hover {
+  background-color: var(--indus);
+  border-bottom-color: var(--apricot);
+}
+
+.main-menu a.active {
+  color: var(--indus-dark);
+  background-color: var(--apricot);
+  font-weight: bold;
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--apricot);
+}
+
+/* ---------- 4. Page layout ---------- */
+section {
+  padding: 3rem 5%;
+}
+
+.tinted {
+  background-color: var(--sand);
+}
+
+.narrow {
+  max-width: 46rem;
+}
+
+/* Big photo at the top of the Home page */
+.hero {
+  position: relative;
+  padding: 0;
+}
+
+.hero img {
+  width: 100%;
+  height: 72vh;
+  min-height: 26rem;
+  object-fit: cover;
+}
+
+.hero-text {
+  position: absolute;
+  left: 5%;
+  bottom: 2.5rem;
+  max-width: 34rem;
+  padding: 1.5rem 1.8rem;
+  color: var(--white);
+  background-color: rgba(7, 52, 61, 0.9);
+}
+
+.hero-text h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.5rem;
+  color: var(--white);
+}
+
+.hero-text p {
+  margin: 0 0 1.2rem;
+}
+
+/* Heading strip on the other four pages */
+.page-title {
+  padding: 2.5rem 5%;
+  background-color: var(--sand);
+  border-bottom: 4px solid var(--apricot);
+}
+
+.page-title h1 {
+  margin: 0 0 0.4rem;
+  font-size: 2.2rem;
+}
+
+.page-title p {
+  max-width: 46rem;
+  margin: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--indus-dark);
+  background-color: var(--apricot);
+  border: 0;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--indus-dark);
+  background-color: #ffbd69;
+}
+
+/* Two columns side by side (Flexbox) */
+.split {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.split > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- 5. Cards, places and gallery (Grid) ---------- */
+.cards,
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.8rem 3rem;
+}
+
+.places article {
+  padding-top: 1rem;
+  border-top: 2px solid var(--indus);
+}
+
+.places p {
+  margin: 0;
+}
+
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+}
+
+.card div {
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card img,
+.gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  padding-top: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.banner img {
+  width: 100%;
+  height: 24rem;
+  object-fit: cover;
+}
+
+.banner figcaption {
+  padding: 0.5rem 5% 0;
+}
+
+/* ---------- 6. Tables ---------- */
+/* Lets a wide table scroll inside its own box on phones */
+.table-box {
+  overflow-x: auto;
+}
+
+/* Shown only on phones, see part 11 */
+.swipe-note {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+}
+
+caption {
+  padding-bottom: 0.7rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--line);
+}
+
+thead th {
+  color: var(--white);
+  background-color: var(--indus);
+}
+
+tbody th {
+  background-color: var(--sand);
+}
+
+.price {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.package-table {
+  min-width: 52rem;
+}
+
+/* ---------- 7. Booking form ---------- */
+form {
+  max-width: 52rem;
+}
+
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1.2rem 1.4rem 1.4rem;
+  border: 1px solid var(--line);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--indus-dark);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem 1.5rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.65rem;
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--white);
+  border: 1px solid #6c7a78;
+  border-radius: 4px;
+}
+
+.hint {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.choices {
+  margin: 1.2rem 0 0;
+}
+
+.choices label {
+  display: block;
+  padding: 0.25rem 0;
+}
+
+.choices input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.privacy {
+  padding: 1.3rem 1.5rem;
+  background-color: var(--sand);
+  border-left: 6px solid var(--indus);
+}
+
+.privacy h2 {
+  font-size: 1.4rem;
+}
+
+/* ---------- 8. Contact page ---------- */
+.map {
+  width: 100%;
+  height: 24rem;
+  border: 1px solid var(--line);
+}
+
+address {
+  font-style: normal;
+}
+
+details {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ---------- 9. Footer ---------- */
+.site-footer {
+  padding: 2rem 5%;
+  color: var(--white);
+  background-color: var(--indus-dark);
+}
+
+.site-footer p {
+  margin: 0 0 0.5rem;
+}
+
+.site-footer a {
+  color: var(--apricot);
+}
+
+/* ---------- 10. Tablets ---------- */
+@media (max-width: 900px) {
+  .cards,
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .split > * {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ---------- 11. Phones (tested at 360px) ---------- */
+@media (max-width: 600px) {
+  section {
+    padding: 2rem 1rem;
+  }
+
+  .site-header {
+    padding: 0.8rem 1rem;
+  }
+
+  .main-menu ul {
+    gap: 0.2rem;
+  }
+
+  .main-menu a {
+    padding: 0.6rem;
+    font-size: 0.98rem;
+  }
+
+  .swipe-note {
+    display: block;
+  }
+
+  .map {
+    height: 18rem;
+  }
+
+  .hero {
+    padding: 0;
+  }
+
+  .hero img {
+    height: 15rem;
+    min-height: 0;
+  }
+
+  .hero-text {
+    position: static;
+    max-width: none;
+    padding: 1.5rem 1rem;
+    background-color: var(--indus);
+  }
+
+  .hero-text h1 {
+    font-size: 1.9rem;
+  }
+
+  .page-title {
+    padding: 1.6rem 1rem;
+  }
+
+  .page-title h1 {
+    font-size: 1.75rem;
+  }
+
+  .banner img {
+    height: 14rem;
+  }
+
+  .banner figcaption {
+    padding: 0.5rem 1rem 0;
+  }
+
+  .cards,
+  .gallery,
+  .places,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  fieldset {
+    padding: 1rem;
+  }
+}
