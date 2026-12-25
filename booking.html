@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Skardu tour | Karakoram Trails</title>
+  <meta name="description" content="Send a booking request for a Skardu tour. We ask only for the details needed to plan your trip.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Karakoram Trails</a>
+    <nav class="main-menu" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destination.html">Destination</a></li>
+        <li><a href="packages.html">Tour Packages</a></li>
+        <li><a href="booking.html" class="active" aria-current="page">Booking</a></li>
+        <li><a href="contact.html">Contact &amp; About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-title">
+      <h1>Request a booking</h1>
+      <p>Fill in this form and we will check rooms and transport for your dates. Fields marked with * are required.</p>
+    </section>
+
+    <section>
+      <h2>Booking form</h2>
+      <form action="mailto:bookings@karakoramtrails.example" method="post" enctype="text/plain">
+        <fieldset>
+          <legend>Your contact details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="full-name">Full name *</label>
+              <input type="text" id="full-name" name="full-name" autocomplete="name" minlength="3" maxlength="60" required>
+            </div>
+            <div class="field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone or WhatsApp *</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="\+?[0-9]{10,14}" title="10 to 14 digits without spaces. You can start with +" aria-describedby="phone-hint" required>
+              <span class="hint" id="phone-hint">Digits only, for example 03001234567</span>
+            </div>
+            <div class="field">
+              <label for="language">Guide language</label>
+              <select id="language" name="language">
+                <option value="urdu">Urdu</option>
+                <option value="english">English</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your trip</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="package">Tour package *</label>
+              <select id="package" name="package" required>
+                <option value="">Choose a package</option>
+                <option value="skardu-weekend">Skardu Weekend, 3 days</option>
+                <option value="forts-and-dunes">Forts and Dunes, 4 days</option>
+                <option value="deosai-explorer">Deosai Explorer, 5 days</option>
+                <option value="complete-skardu">Complete Skardu, 7 days</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="start-date">Start date *</label>
+              <input type="date" id="start-date" name="start-date" min="2027-04-01" max="2027-10-31" aria-describedby="date-hint" required>
+              <span class="hint" id="date-hint">1 April to 31 October 2027. Deosai trips run mid June to mid October.</span>
+            </div>
+            <div class="field">
+              <label for="people">Number of people *</label>
+              <input type="number" id="people" name="people" min="1" max="12" value="2" required>
+            </div>
+            <div class="field">
+              <label for="message">Anything we should know?</label>
+              <textarea id="message" name="message" rows="3" maxlength="400"></textarea>
+            </div>
+          </div>
+          <fieldset class="choices">
+            <legend>Where should we pick you up? *</legend>
+            <label><input type="radio" name="pickup" value="gilgit" required> Gilgit office</label>
+            <label><input type="radio" name="pickup" value="skardu-airport"> Skardu Airport</label>
+          </fieldset>
+          <fieldset class="choices">
+            <legend>Hotel type *</legend>
+            <label><input type="radio" name="hotel" value="standard" required> Standard</label>
+            <label><input type="radio" name="hotel" value="deluxe"> Deluxe</label>
+          </fieldset>
+        </fieldset>
+
+        <p class="choices">
+          <label><input type="checkbox" name="privacy-ok" value="yes" required> I have read the <a href="#privacy">privacy note</a> and agree to be contacted about this request. *</label>
+        </p>
+        <button class="button" type="submit">Send request</button>
+        <p class="hint">This button opens your own email app with the details filled in. Nothing is saved on this website.</p>
+      </form>
+    </section>
+
+    <section>
+      <div class="privacy narrow" id="privacy">
+        <h2>Privacy note</h2>
+        <ul>
+          <li>We ask only for what we need to plan your trip and reply to you.</li>
+          <li>We never ask for a CNIC, passport or bank card number on this page. Please do not type them in the message box.</li>
+          <li>We share your name and arrival date only with the hotel and driver for your trip.</li>
+          <li>We delete booking requests 6 months after the trip. You can ask us to delete them earlier.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Karakoram Trails</strong>, Jutial, Gilgit, Gilgit-Baltistan</p>
+    <p><a href="contact.html#credits">Image credits</a> | <a href="booking.html#privacy">Privacy note</a></p>
+    <p>Student project for CS181, NASTP Institute of Information Technology. The company, prices and contact details are samples.</p>
+  </footer>
+</body>
+</html>
