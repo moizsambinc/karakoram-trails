@@ -1,6 +1,3 @@
-/* Karakoram Trails: one stylesheet shared by all five pages */
-
-/* ---------- 1. Colours used on the whole site ---------- */
 :root {
   --indus: #0b4f5c;
   --indus-dark: #07343d;
@@ -11,7 +8,6 @@
   --white: #ffffff;
 }
 
-/* ---------- 2. Basic setup ---------- */
 * {
   box-sizing: border-box;
 }
@@ -38,7 +34,6 @@ h2 {
   font-size: 1.8rem;
 }
 
-/* Space above a heading only when something comes before it */
 * + h2 {
   margin-top: 2rem;
 }
@@ -64,13 +59,11 @@ a:hover {
   color: var(--indus-dark);
 }
 
-/* Clear outline for people who use the Tab key */
 :focus-visible {
   outline: 3px solid #b85c00;
   outline-offset: 3px;
 }
 
-/* Hidden until a keyboard user presses Tab */
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -84,7 +77,6 @@ a:hover {
   top: 0.5rem;
 }
 
-/* ---------- 3. Header and menu ---------- */
 .site-header {
   display: flex;
   flex-wrap: wrap;
@@ -140,7 +132,6 @@ a:hover {
   outline-color: var(--apricot);
 }
 
-/* ---------- 4. Page layout ---------- */
 section {
   padding: 3rem 5%;
 }
@@ -153,7 +144,6 @@ section {
   max-width: 46rem;
 }
 
-/* Big photo at the top of the Home page */
 .hero {
   position: relative;
   padding: 0;
@@ -186,7 +176,6 @@ section {
   margin: 0 0 1.2rem;
 }
 
-/* Heading strip on the other four pages */
 .page-title {
   padding: 2.5rem 5%;
   background-color: var(--sand);
@@ -221,7 +210,6 @@ section {
   background-color: #ffbd69;
 }
 
-/* Two columns side by side (Flexbox) */
 .split {
   display: flex;
   gap: 3rem;
@@ -233,7 +221,6 @@ section {
   min-width: 0;
 }
 
-/* ---------- 5. Cards, places and gallery (Grid) ---------- */
 .cards,
 .gallery {
   display: grid;
@@ -295,13 +282,10 @@ figcaption {
   padding: 0.5rem 5% 0;
 }
 
-/* ---------- 6. Tables ---------- */
-/* Lets a wide table scroll inside its own box on phones */
 .table-box {
   overflow-x: auto;
 }
 
-/* Shown only on phones, see part 11 */
 .swipe-note {
   display: none;
 }
@@ -344,7 +328,6 @@ tbody th {
   min-width: 52rem;
 }
 
-/* ---------- 7. Booking form ---------- */
 form {
   max-width: 52rem;
 }
@@ -419,7 +402,6 @@ legend {
   font-size: 1.4rem;
 }
 
-/* ---------- 8. Contact page ---------- */
 .map {
   width: 100%;
   height: 24rem;
@@ -440,7 +422,6 @@ summary {
   cursor: pointer;
 }
 
-/* ---------- 9. Footer ---------- */
 .site-footer {
   padding: 2rem 5%;
   color: var(--white);
@@ -455,7 +436,6 @@ summary {
   color: var(--apricot);
 }
 
-/* ---------- 10. Tablets ---------- */
 @media (max-width: 900px) {
   .cards,
   .gallery {
@@ -473,7 +453,6 @@ summary {
   }
 }
 
-/* ---------- 11. Phones (tested at 360px) ---------- */
 @media (max-width: 600px) {
   section {
     padding: 2rem 1rem;
